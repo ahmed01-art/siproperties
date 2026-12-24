@@ -211,7 +211,56 @@ html{scroll-behavior:auto}
 #dv .share{margin-top:12px}
 @media(max-height:560px) and (max-width:700px){
 .stage{min-height:475px}#hero{top:68px}#hero h1{font-size:30px}#hero p{font-size:13px;line-height:1.24}#find{bottom:26px;gap:4px}#find label{font-size:12px}#find select{min-height:34px;margin-top:1px}#find .btn{min-height:38px}#hint{font-size:12px;bottom:3px}
-}</style></head><body>
+}.cinema,#viewer{position:relative;isolation:isolate;overflow:hidden;background:#082c36;color:white}
+.cinema{height:clamp(510px,76svh,920px);display:flex;flex-direction:column;align-items:start;padding:32px max(5vw,20px) 24px}
+.scenes,.scene,.cinema:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scenes{z-index:-2;overflow:hidden}
+.scene{opacity:0;transition:opacity .75s ease,transform 9s ease-out;transform:scale(1.07)}
+.scene.current{opacity:1;transform:scale(1)}
+.cinema:before{content:"";z-index:-1;background:linear-gradient(0deg,#031d29f7,rgba(4,26,36,.46) 45%,transparent 83%),linear-gradient(105deg,#06263166,transparent)}
+.return,.expand,.filmstrip button,.exit{background:#061e2c66;backdrop-filter:blur(14px);border:1px solid #ffffff70;color:white;border-radius:50px;text-decoration:none;padding:10px 19px;font-size:15px}
+.feature{margin-top:auto;animation:enter .8s ease-out;max-width:1050px}
+#dv .feature h1{font-size:clamp(48px,7.1vw,118px);letter-spacing:-.055em;line-height:.98;margin:18px 0;font-weight:600;text-wrap:balance;overflow-wrap:anywhere}
+.feature p{font-size:clamp(18px,2vw,26px)}
+.feature .eyebrow:before{background:var(--sun);height:3px}
+.galleryBar,.filmstrip{display:flex;gap:18px;align-items:center}
+.galleryBar{width:100%;margin-top:32px;border-top:1px solid #ffffff55;padding-top:20px}
+.credit{margin-right:auto;font-size:14px}
+.filmstrip button,.exit{width:46px;height:46px;font-size:22px;padding:0}
+.filmstrip output{font-variant-numeric:tabular-nums;font-size:14px}
+.cinema button:hover,.return:hover,#viewer button:hover{background:white;color:var(--deep)}
+#viewer{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;border:none;border-radius:0;margin:0;background:#04191e}
+#viewer .scene{object-fit:contain;transform:none}
+#viewer .exit{position:absolute;top:22px;right:24px}
+#viewer .galleryBar{position:absolute;inset:auto 0 0;padding:20px 5vw;background:#021419cf}
+body:has(#viewer[open]){overflow:hidden}
+#dv .band{padding-top:clamp(38px,5vw,80px)}
+#dv figure{margin:0}#dv figcaption{margin:10px 0}
+.duo{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin:24px 0 50px}
+.duo button{padding:0;text-align:left;background:none;border:none;overflow:hidden;border-radius:20px;position:relative}
+.duo img{width:100%;height:clamp(240px,26vw,405px);object-fit:cover;transition:transform .65s}
+.duo button:hover img{transform:scale(1.06)}
+.duo span{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#041c27ed);color:white;padding:56px 16px 16px;font-size:14px}
+#dv .side{background:linear-gradient(150deg,#e4f2f4,#f7fafa);border:1px solid var(--line);box-shadow:0 20px 55px #072c3510}
+#dv .fx b{font-size:clamp(18px,1.65vw,26px)}
+.lift{opacity:0;translate:0 24px;transition:opacity .6s var(--delay),translate .65s var(--delay)}
+.lift.seen,.lift:focus-within{opacity:1;translate:none}
+.pp.seen i{animation:grow .85s ease-out;transform-origin:left}
+@keyframes grow{from{transform:scaleX(.01)}}
+@media(max-width:820px){
+.cinema{height:auto;min-height:min(74svh,650px);padding:20px}
+.feature{padding-top:110px}
+#dv .feature h1{font-size:clamp(36px,10vw,66px)}
+.galleryBar{flex-wrap:wrap;gap:12px;margin-top:22px;padding-top:14px}
+.credit{width:100%;font-size:13px}.filmstrip{gap:10px}.expand{margin-left:auto;padding:10px 14px}
+.duo{grid-template-columns:1fr 1fr;gap:8px}.duo span{padding:42px 10px 12px;font-size:12px}
+#dv .pp{flex-wrap:wrap}#dv .pp div{min-width:100px}
+#dv .res{margin-top:0}#dv .res img{height:32vh}
+#dv .side{padding:20px}
+}
+@media(max-width:355px){.expand{font-size:13px;padding:10px}.filmstrip button{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){.scene{transform:none}}
+</style></head><body>
 
 <header id="nav"><a class="logo" href="#home" aria-label="SI Properties home"><svg viewBox="0 0 34 34" fill="currentColor" aria-hidden="true"><path d="M3 34V21l13-7v5L8 23.500v2l8-3V34z"/><path d="M19 34V5l6-5 6 5v29h-4V8l-2-2-2 2v26z"/></svg>SI Properties</a>
 <nav aria-label="Main"><a href="#projects">New projects</a><a href="#ready">Ready homes</a><a href="#areas">Areas</a><a href="#services">Services</a><a href="#planner">Payment planner</a><a href="#guide">Buying guide</a></nav>
@@ -270,7 +319,7 @@ html{scroll-behavior:auto}
 <footer class="band"><div class="in"><div><a class="logo" href="#home">SI Properties</a><p style="max-width:40ch">Real estate in Dubai: new projects, ready homes, sales and property management.</p><p id="reg" style="margin-top:14px"></p></div><div><a href="#projects">New projects</a><a href="#ready">Ready homes</a><a href="#areas">Areas</a><a href="#services">Services</a></div><div><a href="#planner">Payment planner</a><a href="#guide">Buying guide</a><a href="#contact">Contact</a></div>
 <div class="full"><details><summary>Photo credits</summary><p id="cred"></p></details><p style="margin-top:18px">Information on this site is a guide and not an offer or investment advice. Developer and project names belong to their owners.</p></div></div></footer>
 <div id="cmp" hidden><span id="cmpt"></span><span><button class="btn sun" id="cmpo">Compare</button> <button class="btn line no" id="cmpx">Clear</button></span></div>
-<dialog id="dlg"></dialog>
+<dialog id="viewer" aria-label="Property photography"></dialog><dialog id="dlg"></dialog>
 
 <script src="data.js"></script>
 <script>{
@@ -373,7 +422,84 @@ document.addEventListener('click',async e=>{
 const navc=()=>$('nav').classList.toggle('on',document.body.dataset.route!=='home'||scrollY>home.offsetHeight-90);
 addEventListener('scroll',navc,{passive:true});
 history.scrollRestoration='manual';
+const photoLabels={
+ 'creek-dusk':'Dubai Creek Harbour at dusk','creek-pool':'Dubai Creek Harbour waterfront','creek-res':'Dubai Creek Harbour skyline',
+ marina:'Dubai Marina waterfront','marina-close':'Dubai Marina towers',yachts:'Dubai Marina harbour',
+ canal:'Business Bay canal',habtoor:'Al Habtoor City during construction',jlt:'Jumeirah Lakes Towers',
+ 'palm-villas':'Palm Jumeirah villas',royal:'Atlantis The Royal, Palm Jumeirah',bluewaters:'Ain Dubai, Bluewaters Island',
+ burjalarab:'Burj Al Arab from the coast',skyline:'Dubai skyline',khalifa:'Downtown Dubai and Burj Khalifa',
+ night:'Dubai skyline at night',sunset:'Dubai at sunset',hills:'Dubai Hills at sunset',
+ princess:'Princess Tower',cayan:'Cayan Tower',damac:'DAMAC Heights',ocean:'Ocean Heights'
+};
+const districts={
+ 'Dubai Creek Harbour':['creek-dusk','creek-pool','creek-res'],
+ 'Business Bay':['canal','habtoor'],'Dubai Marina':['marina','yachts','marina-close'],
+ 'Dubai Hills Estate':['hills'],'Palm Jumeirah':['palm-villas','royal'],
+ 'Jumeirah Lakes Towers':['jlt'],'Bluewaters Island':['bluewaters'],'Downtown Dubai':['khalifa','skyline']
+};
+function galleryFor(x){
+ const local=districts[x.a]||[];
+ const city=['skyline','night','sunset','khalifa'];
+ const start=[...x.n].reduce((n,c)=>n+c.charCodeAt(0),0)%city.length;
+ return [...new Set([x.img,...local,...city.slice(start),...city.slice(0,start)].filter(Boolean))].slice(0,3);
+}
+let revealObserver;
+function showcase(x){
+ const root=$('dv'),ready=!x.id,photos=galleryFor(x);
+ const title=esc(x.n),back=ready?'ready':'projects';
+ const caption=f=>(ready&&f===x.img?'':districts[x.a]?.includes(f)?'Area photo · ':'Dubai city view · ')+photoLabels[f];
+ const frames=photos.map((f,i)=>`<img class="scene" src="img/${f}.jpg" alt="${esc(caption(f))}" ${i?'loading="lazy"':'fetchpriority="high"'}>`).join('');
+ const controls=`<div class="filmstrip"><button aria-label="Previous photo" data-dir="-1">←</button><output></output><button aria-label="Next photo" data-dir="1">→</button></div>`;
+ root.querySelector('.dh')?.remove();
+ root.querySelector('h1').outerHTML='<h2 class="overview">'+(ready?'The residence':'Project overview')+'</h2>';
+ root.querySelector('a[href="#'+back+'"]')?.remove();
+ root.insertAdjacentHTML('afterbegin',`<section class="cinema" aria-label="Photo gallery" tabindex="0">
+ <div class="scenes">${frames}</div>
+ <a class="return" href="#${back}">←　${ready?'Ready homes':'New projects'}</a>
+ <div class="feature"><div class="eyebrow">${ready?'Ready homes':'New project'}　 /　 ${esc(x.a)}</div>
+ <h1>${title}</h1><p>${esc(x.d)}${x.p?'　 ·　 From '+short(x.p):''}</p></div>
+ <div class="galleryBar"><span class="credit" aria-live="polite"></span>${controls}<button class="expand" aria-label="Open full gallery">⤢　Gallery</button></div></section>`);
+ const hero=root.querySelector('.cinema');
+ const viewer=$('viewer');
+ viewer.innerHTML=`<div class="scenes">${frames}</div><button class="exit" aria-label="Close gallery">×</button><div class="galleryBar"><span class="credit"></span>${controls}</div>`;
+ let index=0;
+ function show(n){
+  index=(n+photos.length)%photos.length;
+  for(const el of [hero,viewer]){
+   el.querySelectorAll('.scene').forEach((im,i)=>{im.classList.toggle('current',i===index);im.setAttribute('aria-hidden',i!==index)});
+   el.querySelector('output').textContent='0'+(index+1)+' / 03';
+   el.querySelector('.credit').textContent=caption(photos[index]);
+  }
+ }
+ for(const el of [hero,viewer]){
+  el.onclick=e=>{
+   const b=e.target.closest('button');if(!b)return;
+   if(b.dataset.dir)show(index+Number(b.dataset.dir));
+   if(b.matches('.expand'))viewer.showModal();
+   if(b.matches('.exit'))viewer.close();
+  };
+  el.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(index+(e.key==='ArrowLeft'?-1:1))}};
+  let start;
+  el.ontouchstart=e=>start=e.touches[0];
+  el.ontouchend=e=>{if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.clientX;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(t.clientY-start.clientY))show(index+(dx<0?1:-1));start=null};
+ }
+ show(0);
+ if(ready){
+  const image=root.querySelector('.res img');
+  image.outerHTML=`<figure><img src="img/${photos[1]}.jpg" alt="${esc(caption(photos[1]))}"><figcaption class="note">${esc(caption(photos[1]))}</figcaption></figure>`;
+ }else{
+  const facts=root.querySelector('.fx');
+  facts.insertAdjacentHTML('afterend',`<div class="duo">${photos.slice(1).map((f,i)=>`<button data-photo="${i+1}"><img src="img/${f}.jpg" alt=""><span>${esc(caption(f))} ↗</span></button>`).join('')}</div>`);
+  root.querySelectorAll('[data-photo]').forEach(b=>b.onclick=()=>{show(+b.dataset.photo);viewer.showModal()});
+ }
+ if(!calm&&'IntersectionObserver' in window){
+  revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');revealObserver.unobserve(e.target)}}),{threshold:.06});
+  root.querySelectorAll('.fx>div,.duo button,.res figure,.side,.pp,.grid .card,.tiles a').forEach((el,i)=>{el.classList.add('lift');el.style.setProperty('--delay',(i%3)*65+'ms');revealObserver.observe(el)});
+ }
+}
+
 const go=()=>{
+ revealObserver?.disconnect();$('viewer').close();
  const key=location.hash.slice(1),p=by(key),r=READY.find(x=>slug(x)===key);
  const h=p||r?'detail':Object.hasOwn(routes,key)?key:'home';
  document.body.dataset.route=h;
@@ -383,7 +509,7 @@ const go=()=>{
  const banner=$('banner');banner.hidden=!routes[h];
  if(routes[h]){banner.style.backgroundImage='linear-gradient(90deg,#071d30cc,transparent),url(img/'+routes[h][1]+'.jpg)';banner.textContent=routes[h][0]}
  document.title=(r?.n||routes[h]?.[0]||'Home')+' | SI Properties Dubai';
- if(p)page(p);if(r)residence(r);
+ if(p)page(p);if(r)residence(r);if(p||r)showcase(p||r);
  if(p||r)$('dv').querySelector(p?'.side':'.res>div').insertAdjacentHTML('beforeend','<button class="btn line no share">Copy page link</button>');if(h==='projects')list();
  if(p){recent=[p.id,...recent.filter(i=>i!==p.id)].slice(0,3);ls('si-recent',recent)}
  $('recent').hidden=h!=='home'||!recent.length;
@@ -423,7 +549,7 @@ $('cmpo').onclick=()=>{if(cmp.length>1)open('Compare projects',`<div class="cg" 
 
 /* project page */
 const page=p=>{const m=area(p.a),L=p.plan&&(p.plan.length===2?['Before handover','At handover']:['On booking','During construction','At handover','After handover']),sim=PROJECTS.filter(x=>x!==p).sort((x,y)=>(y.a===p.a)*4+(y.d===p.d)-((x.a===p.a)*4+(x.d===p.d))||Math.abs(x.p-p.p)-Math.abs(y.p-p.p)).slice(0,6);
-$('dv').innerHTML=`<div class="dh">${pic(p,0)}${badge(p)}</div><section class="band"><div class="in"><div class="dg"><div><p style="margin-bottom:14px"><a href="#projects">All new projects</a></p><h1>${esc(p.n)}</h1><p style="font-size:21px;margin-top:14px;color:var(--mut)">${esc(p.t)} in ${esc(p.a)}, by ${esc(p.d)}</p>
+$('dv').innerHTML=`<section class="band"><div class="in"><div class="dg"><div><p style="margin-bottom:14px"><a href="#projects">All new projects</a></p><h1>${esc(p.n)}</h1><p style="font-size:21px;margin-top:14px;color:var(--mut)">${esc(p.t)} in ${esc(p.a)}, by ${esc(p.d)}</p>
 <div class="fx"><div><small>Bedrooms</small><b>${p.b||'On request'}</b></div><div><small>Handover</small><b>${esc(p.h||'On request')}</b></div><div><small>Payment plan</small><b>${pt(p)}</b></div></div>
 ${p.plan?`<h3 style="font-size:28px">How you pay</h3><div class="pp">${p.plan.map((x,i)=>`<div style="flex:${x}"><i></i><b>${x}%</b><span>${L[i]}${p.p?'<br>'+short(p.p*x/100):''}</span></div>`).join('')}</div>`:''}
 <h3 style="font-size:28px;margin-bottom:12px">About ${esc(p.a)}</h3><p style="max-width:62ch">${m?`Apartments in ${esc(p.a)} are advertised at an average of AED ${m.s.toLocaleString('en-US')} per square foot, with a gross rental yield of ${m.y.toFixed(2)}%. A one-bedroom averages ${short(m.b1)} and a two-bedroom ${short(m.b2)}.`:`We can send you recent sales, service charges and travel times for ${esc(p.a)}, along with floor plans for ${esc(p.n)}.`}</p></div>
